@@ -28,42 +28,53 @@ latest_posts:
 
 <section id="about" class="page-section">
 
-I am a Mechanical Engineer with a PhD in Aerospace Engineering from Cranfield University. With over 10 years of experience in CFD, I specialize in delivering efficient solutions through advanced computational modeling.<br><br>
+<p class="lead-intro">I am a Mechanical Engineer with a PhD in Aerospace Engineering from Cranfield University. With over 10 years of experience in CFD, I specialize in delivering efficient solutions through advanced computational modeling.</p>
 
-I work with industry-leading CFD tools to solve challenging fluid dynamics problems and deliver innovative solutions.<br><br>
+<p>I work with industry-leading CFD tools to solve challenging fluid dynamics problems and deliver innovative solutions.</p>
 
-I am open to CFD consulting projects and research collaborations in thermal optimization, HVAC systems, and multiphysics simulations.<br><br>
+<p>I am open to CFD consulting projects and research collaborations in thermal optimization, HVAC systems, and multiphysics simulations.</p>
 
-<strong>Areas of Expertise:</strong> Computational Fluid Dynamics | Software Development | Rotor Aerodynamics | Data Center Thermal Optimization | HVAC Systems Analysis | Multiphysics Simulations | Thermal Management | Aerodynamic Optimization
+<p class="expertise-label">Areas of expertise</p>
+<ul class="expertise-tags">
+  <li>Computational Fluid Dynamics</li>
+  <li>Data Center Thermal Optimization</li>
+  <li>HVAC Systems Analysis</li>
+  <li>Multiphysics Simulations</li>
+  <li>Thermal Management</li>
+  <li>Rotor Aerodynamics</li>
+  <li>Aerodynamic Optimization</li>
+  <li>Software Development</li>
+</ul>
+
+<p class="hero-cta">
+  <a href="mailto:{{ site.data.socials.email | encode_email }}" class="btn btn-primary">Get in touch</a>
+  <a href="/projects/" class="btn btn-outline-primary">See my work</a>
+</p>
 
 </section>
 
----
+<section id="projects" class="page-section">
 
-<section id="projects" class="page-section" style="margin-top: 3rem;">
-
-## <a href="/projects/" style="text-decoration: none; color: inherit;">Projects</a>
+<h2 class="section-heading"><a href="/projects/">Projects</a></h2>
 
 <div class="projects">
-  {% assign sorted_projects = site.projects | sort: "importance" | limit: 6 %}
+  {% assign sorted_projects = site.projects | sort: "importance" %}
   <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects %}
+    {% for project in sorted_projects limit: 6 %}
       {% include projects.liquid %}
     {% endfor %}
   </div>
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="/projects/" class="btn btn-sm btn-primary">View All Projects →</a>
+<p class="section-more">
+  <a href="/projects/" class="btn btn-sm btn-outline-primary">View All Projects →</a>
 </p>
 
 </section>
 
----
+<section id="videos" class="page-section">
 
-<section id="videos" class="page-section" style="margin-top: 3rem;">
-
-## <a href="/videos/" style="text-decoration: none; color: inherit;">Videos</a>
+<h2 class="section-heading"><a href="/videos/">Videos</a></h2>
 
 <div class="videos">
   {% include youtube_embed.liquid id="OG7r4naGCDA" %}
@@ -74,43 +85,37 @@ I am open to CFD consulting projects and research collaborations in thermal opti
 
 </section>
 
----
+<section id="publications" class="page-section">
 
-<section id="publications" class="page-section" style="margin-top: 3rem;">
+<h2 class="section-heading"><a href="/publications/">Publications</a></h2>
 
-## <a href="/publications/" style="text-decoration: none; color: inherit;">Publications</a>
-
-{% include bib_search.liquid %}
+<p class="section-intro">Recent peer-reviewed work. See the full list for all publications since 2015.</p>
 
 <div class="publications">
-{% bibliography %}
+{% bibliography --query @*[year>=2022] %}
 </div>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="/publications/" class="btn btn-sm btn-primary">View All Publications →</a>
+<p class="section-more">
+  <a href="/publications/" class="btn btn-sm btn-outline-primary">View All Publications →</a>
 </p>
 
 </section>
 
----
+<section id="cv" class="page-section">
 
-<section id="cv" class="page-section" style="margin-top: 3rem;">
-
-## <a href="/cv/" style="text-decoration: none; color: inherit;">CV</a>
+<h2 class="section-heading"><a href="/cv/">CV</a></h2>
 
 <p>View my complete curriculum vitae including education, experience, skills, and achievements.</p>
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="/cv/" class="btn btn-sm btn-primary">View Full CV →</a>
+<p class="section-more">
+  <a href="/cv/" class="btn btn-sm btn-outline-primary">View Full CV →</a>
 </p>
 
 </section>
 
----
+<section id="repositories" class="page-section">
 
-<section id="repositories" class="page-section" style="margin-top: 3rem;">
-
-## <a href="/repositories/" style="text-decoration: none; color: inherit;">Repositories</a>
+<h2 class="section-heading"><a href="/repositories/">Repositories</a></h2>
 
 {% if site.data.repositories.github_repos %}
 
@@ -121,26 +126,23 @@ I am open to CFD consulting projects and research collaborations in thermal opti
 </ul>
 {% endif %}
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="/repositories/" class="btn btn-sm btn-primary">View All Repositories →</a>
+<p class="section-more">
+  <a href="/repositories/" class="btn btn-sm btn-outline-primary">View All Repositories →</a>
 </p>
 
 </section>
 
----
+<section id="hobbies" class="page-section">
 
-<section id="hobbies" class="page-section" style="margin-top: 3rem;">
+<h2 class="section-heading"><a href="/hobbies/">Hobbies</a></h2>
 
-## <a href="/hobbies/" style="text-decoration: none; color: inherit;">Hobbies</a>
-
-### Birdhouse Nesting Videos
-
-A collection of videos documenting the nesting behavior of birds in my backyard birdhouse.
+<h3>Birdhouse Nesting Videos</h3>
+<p>A collection of videos documenting the nesting behavior of birds in my backyard birdhouse.</p>
 
 {% include youtube_embed.liquid id="videoseries?list=PLBL_mK5a7wzBTb_kVSYGNeioI1oT9g4l7" %}
 
-<p style="text-align: center; margin-top: 2rem;">
-  <a href="/hobbies/" class="btn btn-sm btn-primary">View More Hobbies →</a>
+<p class="section-more">
+  <a href="/hobbies/" class="btn btn-sm btn-outline-primary">View More Hobbies →</a>
 </p>
 
 </section>

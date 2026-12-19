@@ -4,7 +4,7 @@ permalink: /hobbies/
 title: Hobbies
 description: Personal projects and creative pursuits outside of work
 nav: true
-nav_order: 9
+nav_order: 6
 ---
 
 <div class="hobbies">

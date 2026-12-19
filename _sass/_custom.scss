@@ -1,0 +1,263 @@
+/*******************************************************************************
+ * Site-specific design refinements
+ ******************************************************************************/
+
+// Buttons follow the site accent instead of Bootstrap's default blue
+.btn-primary {
+  background-color: var(--global-theme-color) !important;
+  border-color: var(--global-theme-color) !important;
+  color: #fff !important;
+
+  &:hover,
+  &:focus {
+    background-color: $accent-color-dark !important;
+    border-color: $accent-color-dark !important;
+  }
+}
+
+.btn-outline-primary {
+  color: var(--global-theme-color) !important;
+  border-color: var(--global-theme-color) !important;
+  background-color: transparent !important;
+
+  &:hover,
+  &:focus {
+    color: #fff !important;
+    background-color: var(--global-theme-color) !important;
+  }
+}
+
+.btn {
+  border-radius: 999px;
+  padding-left: 1.1rem;
+  padding-right: 1.1rem;
+  box-shadow: none !important;
+  text-transform: none;
+  font-weight: 500;
+}
+
+// ---------------------------------------------------------------------------
+// Homepage hero
+// ---------------------------------------------------------------------------
+.post-header {
+  .post-title {
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .desc {
+    color: var(--global-theme-color);
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-top: 0.25rem;
+  }
+
+  .social .contact-icons {
+    font-size: 1.6rem;
+
+    a {
+      color: var(--global-text-color-light);
+      margin-left: 0.6rem;
+
+      &:hover {
+        color: var(--global-theme-color);
+      }
+
+      img {
+        width: 1.6rem;
+        height: 1.6rem;
+      }
+    }
+  }
+}
+
+.profile {
+  img {
+    border-radius: 12px !important;
+  }
+
+  .more-info {
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--global-text-color-light);
+    margin-top: 0.75rem;
+
+    p {
+      margin-bottom: 0.1rem;
+    }
+  }
+}
+
+.lead-intro {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.expertise-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--global-text-color-light);
+  margin: 1.5rem 0 0.5rem;
+}
+
+.expertise-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+
+  li {
+    font-size: 0.85rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: rgba($accent-color, 0.08);
+    color: $accent-color-dark;
+    border: 1px solid rgba($accent-color, 0.18);
+  }
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0;
+
+  .btn {
+    margin: 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Homepage sections
+// ---------------------------------------------------------------------------
+.page-section {
+  padding-top: 3rem;
+  margin-top: 3rem;
+  border-top: 1px solid var(--global-divider-color);
+
+  &#about {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+}
+
+.section-heading {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  border-bottom: none !important;
+  padding-bottom: 0;
+
+  a,
+  a:hover {
+    color: var(--global-text-color) !important;
+    text-decoration: none;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-top: 0.5rem;
+    border-radius: 2px;
+    background: var(--global-theme-color);
+  }
+}
+
+.section-more {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+// ---------------------------------------------------------------------------
+// Project cards
+// ---------------------------------------------------------------------------
+.projects {
+  .row {
+    row-gap: 1.5rem;
+  }
+
+  a:hover {
+    text-decoration: none;
+  }
+
+  .card {
+    border: 1px solid var(--global-divider-color);
+    border-radius: 12px;
+    overflow: hidden;
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-img-top,
+    figure,
+    picture img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      margin: 0;
+    }
+
+    .card-body {
+      padding: 1rem 1.1rem 1.1rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+      hyphens: none;
+      overflow-wrap: normal;
+      border-bottom: none !important;
+      padding-bottom: 0;
+    }
+
+    .card-text {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: var(--global-text-color);
+    }
+
+    .text-muted {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Homepage video grid
+// ---------------------------------------------------------------------------
+#videos .videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+
+  .video-container {
+    margin-bottom: 0 !important;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f3f5;
+  }
+}
+
+#hobbies .video-container {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.section-intro {
+  color: var(--global-text-color-light);
+  margin-top: -0.75rem;
+}
