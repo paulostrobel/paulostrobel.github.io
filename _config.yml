@@ -46,7 +46,7 @@ rss_icon: true
 navbar_fixed: true
 footer_fixed: true
 
-max_width: 800px
+max_width: 960px
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org

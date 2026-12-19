@@ -4,7 +4,7 @@ title: Projects
 permalink: /projects/
 description: Selection of projects that I worked with.
 nav: true
-nav_order: 3
+nav_order: 1
 display_categories: [work, Data Center]
 horizontal: false
 ---
