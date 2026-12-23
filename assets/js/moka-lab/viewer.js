@@ -1,7 +1,7 @@
 // 3D view of a simulated moka-pot brew: the pot cut open, the water coloured by a field.
 // The data is one 60 degree sector (mokaLab/exportWeb.py in mokaPot3D), copied around the axis.
-import * as THREE from "./vendor/three.module.min.js";
-import { OrbitControls } from "./vendor/OrbitControls.min.js";
+import * as THREE from "./lib/three.module.min.js";
+import { OrbitControls } from "./lib/OrbitControls.min.js";
 
 const SECTOR = Math.PI / 3;
 
