@@ -7,6 +7,14 @@ img: assets/img/projects/chile-datacenter-thumb.jpg
 importance: 1
 category: work
 client: Scala Data Center / Torres Eng.
+short_title: 5 MW data center
+result: Compliant area up from 26.9% to 93.7%
+expertise:
+  - Computational Fluid Dynamics
+  - Data Center Thermal Optimization
+  - HVAC Systems Analysis
+  - Thermal Management
+  - Software Development
 ---
 
 ## Client Profile

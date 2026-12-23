@@ -6,6 +6,13 @@ img: assets/img/projects/curauma-datacenter-thumb.png
 importance: 1
 category: work
 client: Scala Data Center / Torres Eng.
+short_title: 2.4 MW data center
+result: 99% Rack Cooling Index, plenum-fed
+expertise:
+  - Computational Fluid Dynamics
+  - Data Center Thermal Optimization
+  - HVAC Systems Analysis
+  - Thermal Management
 ---
 
 ## Client Profile

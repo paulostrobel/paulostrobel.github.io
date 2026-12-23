@@ -6,6 +6,12 @@ img: assets/img/projects/equinix-streamlines.png
 importance: 2
 category: work
 client: Equinix / Torres Eng.
+short_title: Equinix 3.35 MW data center
+result: CFD validated against measurements
+expertise:
+  - Computational Fluid Dynamics
+  - Data Center Thermal Optimization
+  - Thermal Management
 ---
 
 <div class="badges">

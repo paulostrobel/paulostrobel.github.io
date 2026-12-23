@@ -7,6 +7,13 @@ img: assets/img/projects/embraer-layout.png
 importance: 2
 category: work
 client: Embraer / Fox Eng.
+short_title: Embraer data center
+result: "Corridor E: 85.7% to 96.8% compliant"
+expertise:
+  - Computational Fluid Dynamics
+  - Data Center Thermal Optimization
+  - HVAC Systems Analysis
+  - Thermal Management
 ---
 
 <div class="badges">

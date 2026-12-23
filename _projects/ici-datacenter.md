@@ -5,8 +5,15 @@ description: Identified and resolved critical thermal imbalances between cooling
 
 img: assets/img/projects/ici-terreo-tridimensional.png
 importance: 2
-client: Banco do Brasil/Fox Eng.
+client: Banco do Brasil / Fox Eng.
 category: work
+short_title: Banco do Brasil 3 MW data center
+result: Hot zone cooled from 25.4°C to 16.8°C
+expertise:
+  - Computational Fluid Dynamics
+  - Data Center Thermal Optimization
+  - HVAC Systems Analysis
+  - Thermal Management
 ---
 
 <div class="badges">

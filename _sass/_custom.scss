@@ -36,99 +36,9 @@
   font-weight: 500;
 }
 
-// ---------------------------------------------------------------------------
-// Homepage hero
-// ---------------------------------------------------------------------------
-.post-header {
-  .post-title {
-    font-weight: 600;
-    letter-spacing: -0.02em;
-  }
-
-  .desc {
-    color: var(--global-theme-color);
-    font-weight: 500;
-    font-size: 1.1rem;
-    margin-top: 0.25rem;
-  }
-
-  .social .contact-icons {
-    font-size: 1.6rem;
-
-    a {
-      color: var(--global-text-color-light);
-      margin-left: 0.6rem;
-
-      &:hover {
-        color: var(--global-theme-color);
-      }
-
-      img {
-        width: 1.6rem;
-        height: 1.6rem;
-      }
-    }
-  }
-}
-
-.profile {
-  img {
-    border-radius: 12px !important;
-  }
-
-  .more-info {
-    font-family: inherit;
-    font-size: 0.9rem;
-    color: var(--global-text-color-light);
-    margin-top: 0.75rem;
-
-    p {
-      margin-bottom: 0.1rem;
-    }
-  }
-}
-
-.lead-intro {
-  font-size: 1.15rem;
-  line-height: 1.6;
-}
-
-.expertise-label {
-  font-size: 0.8rem;
+.post-header .post-title {
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--global-text-color-light);
-  margin: 1.5rem 0 0.5rem;
-}
-
-.expertise-tags {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1.5rem;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-
-  li {
-    font-size: 0.85rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    background: rgba($accent-color, 0.08);
-    color: $accent-color-dark;
-    border: 1px solid rgba($accent-color, 0.18);
-  }
-}
-
-.hero-cta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0;
-
-  .btn {
-    margin: 0;
-  }
+  letter-spacing: -0.02em;
 }
 
 // ---------------------------------------------------------------------------
@@ -139,7 +49,8 @@
   margin-top: 3rem;
   border-top: 1px solid var(--global-divider-color);
 
-  &#about {
+  // The first section follows the hero, which already fades out
+  &:first-child {
     border-top: none;
     padding-top: 0;
     margin-top: 0;
