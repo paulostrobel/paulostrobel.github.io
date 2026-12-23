@@ -263,8 +263,9 @@ function startEstimate(data, watch) {
     const result = estimate(data.estimate, setting);
     for (const [name, { value, spread }] of Object.entries(result)) {
       $(`[data-moka-result=${name}]`).textContent = value.toFixed(digits[name]);
-      $(`[data-moka-range=${name}]`).textContent =
-        `${(value * (1 - spread)).toFixed(digits[name])} to ${(value * (1 + spread)).toFixed(digits[name])}`;
+      $(`[data-moka-range=${name}]`).textContent = `${(value * (1 - spread)).toFixed(digits[name])} to ${(value * (1 + spread)).toFixed(
+        digits[name]
+      )}`;
     }
     // compare by what drives the brew: heat, resistance of the puck and grain size
     const features = (r) => [
