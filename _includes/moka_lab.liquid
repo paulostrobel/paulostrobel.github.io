@@ -7,7 +7,7 @@
 
   <section class="moka-brew" aria-labelledby="moka-brew-title">
     <h2 id="moka-brew-title">Watch it brew</h2>
-    <p>Seven simulated brews, from cold water to the gurgle. Drag the pot to turn it.</p>
+    <p>Seven simulated brews, from cold water to the gurgle. Drag the pot to turn it. Speckled water is mixed with air.</p>
 
     <div class="moka-choices" role="group" aria-label="Simulated brew">
       {% for run in site.data.moka_lab.runs %}
@@ -81,6 +81,144 @@
     </div>
   </section>
 
+  <section class="moka-moments" aria-labelledby="moka-moments-title">
+    <h2 id="moka-moments-title">One brew in six pictures</h2>
+    <p>The baseline brew. Pick a picture to open that moment in the 3D view above.</p>
+    <div class="moka-strip">
+      {% for moment in site.data.moka_lab.moments %}
+        <button type="button" data-moka-seek="{{ moment.time }}">
+          <img
+            src="{{ '/assets/moka-lab/brew-' | append: moment.time | append: '.webp' | relative_url }}"
+            width="480"
+            height="720"
+            loading="lazy"
+            alt="Cut-open moka pot at {{ moment.time }} seconds: {{ moment.text }}"
+          >
+          <strong>{{ moment.time }} s</strong>
+          <span>{{ moment.text }}</span>
+        </button>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section data-moka-flow aria-labelledby="moka-flow-title">
+    <h2 id="moka-flow-title">Follow the flow</h2>
+    <p>Each line is the path of the water at one moment of the baseline brew, and the pulses run the way it moves. Drag to turn the pot.</p>
+    <div class="moka-choices" role="group" aria-label="Moment of the brew">
+      {% for flow in site.data.moka_lab.flows %}
+        <button type="button" class="moka-choice" data-moka-moment="{{ flow.time }}" aria-pressed="{% if flow.open %}true{% else %}false{% endif %}">
+          {{ flow.name }}, {{ flow.time }} s
+        </button>
+      {% endfor %}
+    </div>
+    <div class="moka-panel">
+      <div class="moka-stage">
+        <div class="moka-view" data-moka-flow-view role="img" aria-label="3D moka pot with the paths of the flow, coloured by speed"></div>
+        <p class="moka-status" data-moka-flow-status role="status">Loading the flow…</p>
+        <div class="moka-scale">
+          <span>0</span>
+          <span class="moka-scale-bar moka-scale-speed" aria-hidden="true"></span>
+          <span>0.4 m/s</span>
+          <span class="moka-scale-air" aria-hidden="true"></span>
+          <span>air and steam</span>
+        </div>
+      </div>
+      {% for flow in site.data.moka_lab.flows %}
+        <p
+          class="moka-note"
+          data-moka-note="{{ flow.time }}"
+          {% unless flow.open %}
+            hidden
+          {% endunless %}
+        >
+          {{ flow.text }}
+        </p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="moka-race" data-moka-race aria-labelledby="moka-race-title">
+    <h2 id="moka-race-title">Race two brews</h2>
+    <p>Two simulations on the same clock, coloured by temperature. Turn one pot and the other follows.</p>
+    <div class="moka-panel">
+      {% assign sides = 'low,high' | split: ',' %}
+      {% for side in sides %}
+        <div class="moka-side" data-moka-side>
+          <label>
+            <span class="sr-only">Brew {{ forloop.index }}</span>
+            <select>
+              {% for run in site.data.moka_lab.runs %}
+                <option
+                  value="{{ run.id }}"
+                  {% if run.id == side %}
+                    selected
+                  {% endif %}
+                >
+                  {{ run.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </label>
+          <div class="moka-side-view" data-moka-side-view role="img" aria-label="3D moka pot of brew {{ forloop.index }}"></div>
+          <dl class="moka-now">
+            <div>
+              <dt>Stage</dt>
+              <dd data-moka-side-stage></dd>
+            </div>
+            <div>
+              <dt>Pressure</dt>
+              <dd><span data-moka-side-pressure></span> bar</dd>
+            </div>
+            <div>
+              <dt>Coffee</dt>
+              <dd><span data-moka-side-coffee></span> ml</dd>
+            </div>
+          </dl>
+        </div>
+      {% endfor %}
+      <p class="moka-status" data-moka-race-status role="status">Loading both brews…</p>
+      <div class="moka-player">
+        <button type="button" class="moka-play" data-moka-race-play data-playing="false" aria-label="Play both brews">
+          <svg aria-hidden="true" viewBox="0 0 18 18">
+            <path class="moka-icon-play" d="M6 3.5v11l8.5-5.5z"></path>
+            <path class="moka-icon-pause" d="M5 4h3v10H5zM10 4h3v10h-3z"></path>
+          </svg>
+        </button>
+        <input type="range" data-moka-race-time min="0" max="208" step="0.1" value="110" aria-label="Time in both brews">
+        <span class="moka-race-clock" data-moka-race-clock></span>
+      </div>
+    </div>
+  </section>
+
+  <section data-moka-path aria-labelledby="moka-path-title">
+    <h2 id="moka-path-title">The whole brew in one picture</h2>
+    <p>
+      Time runs to the right and each band is one part of the pot, from its floor to its top. Colour shows where the water is and how hot it is: the
+      boiler empties while the coffee bed, the spout and the upper chamber fill.
+    </p>
+    <div class="moka-choices" role="group" aria-label="Simulated brew">
+      {% for run in site.data.moka_lab.runs %}
+        <button type="button" class="moka-choice" data-moka-run="{{ run.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          {{ run.name }}
+        </button>
+      {% endfor %}
+    </div>
+    <div class="moka-panel moka-figure">
+      <svg
+        class="moka-path-plot"
+        data-moka-path-plot
+        role="img"
+        aria-label="Water and its temperature by height and time, in each part of the pot"
+      ></svg>
+      <p class="moka-status" data-moka-path-status role="status">Loading the picture…</p>
+      <div class="moka-scale">
+        <span>20 °C</span>
+        <span class="moka-scale-bar moka-scale-temperature" aria-hidden="true"></span>
+        <span>130 °C</span>
+      </div>
+    </div>
+  </section>
+
   <section class="moka-estimate" aria-labelledby="moka-estimate-title">
     <h2 id="moka-estimate-title">Brew your own</h2>
     <p>
@@ -117,6 +255,41 @@
           </div>
         {% endfor %}
       </dl>
+    </div>
+  </section>
+
+  <section data-moka-taste aria-labelledby="moka-taste-title">
+    <h2 id="moka-taste-title">What ends up in the cup</h2>
+    <p>
+      The first drops are almost 20% dissolved coffee. By 40 ml the stream is thin, and the rest of the water mostly dilutes the pot. Point at a curve
+      to read it.
+    </p>
+    <div class="moka-choices" role="group" aria-label="Simulated brew">
+      {% for run in site.data.moka_lab.runs %}
+        <button type="button" class="moka-choice" data-moka-run="{{ run.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          {{ run.name }}
+        </button>
+      {% endfor %}
+    </div>
+    <div class="moka-plots">
+      <figure>
+        <figcaption>
+          <strong>Strength of the stream, %</strong>
+          <span><span data-moka-taste-value="strength"></span>% at <span data-moka-taste-volume></span> ml</span>
+        </figcaption>
+        <svg class="moka-chart" data-moka-taste-plot="strength" role="img" aria-label="Strength of the coffee leaving the bed as the pot fills"></svg>
+      </figure>
+      <figure>
+        <figcaption>
+          <strong>Extraction so far, %</strong>
+          <span><span data-moka-taste-value="extraction"></span>% at <span data-moka-taste-volume></span> ml</span>
+        </figcaption>
+        <svg class="moka-chart" data-moka-taste-plot="extraction" role="img" aria-label="Share of the dry coffee dissolved as the pot fills"></svg>
+      </figure>
+      <figure>
+        <figcaption><strong>Final strength, %</strong></figcaption>
+        <svg class="moka-chart moka-scatter" data-moka-scatter role="img" aria-label="Final strength against extraction for the seven brews"></svg>
+      </figure>
     </div>
   </section>
 </div>

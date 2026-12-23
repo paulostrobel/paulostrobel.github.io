@@ -1,5 +1,7 @@
 // The moka pot page (_pages/labs.md): the 3D brew with its curves, and the instant estimate.
+// The flow, the race, the path map and the taste plots are in sections.js.
 import { BrewChart } from "./chart.js";
+import { startFlow, startPath, startRace, startTaste } from "./sections.js";
 
 const SPEED = 7; // seconds of brew per second of playback
 const FIELDS = {
@@ -55,10 +57,38 @@ function press(buttons, active) {
   for (const button of buttons) button.setAttribute("aria-pressed", String(button === active));
 }
 
+const once = (make) => {
+  let result = null;
+  return () => (result ||= make());
+};
+
+// the viewers and the mesh they share, loaded when the first 3D view needs them
+const tools = (data) => ({
+  root,
+  data,
+  binary,
+  frames,
+  interpolate,
+  press,
+  FIELDS,
+  CURVES,
+  load3D: once(async () => {
+    const [viewers, buffer] = await Promise.all([import("./viewer.js"), binary("mesh")]);
+    const { vertices, indices, cutIndices } = data.mesh;
+    const mesh = {
+      positions: new Float32Array(buffer, 0, vertices * 3),
+      index: new Uint32Array(buffer, vertices * 12, indices),
+      zones: new Uint8Array(buffer, vertices * 12 + indices * 4, vertices),
+      cutIndices,
+    };
+    return { ...viewers, mesh };
+  }),
+});
+
 // ---------------------------------------------------------------------------
 // 3D brew and curves
 // ---------------------------------------------------------------------------
-function startBrew(data) {
+function startBrew({ data, load3D }, onRun) {
   const { runs } = data;
   const state = { run: runs[0], time: 0, field: "temperature", curve: "pressure", playing: false, water: null, values: null };
   const slider = $("[data-moka-time]");
@@ -143,7 +173,7 @@ function startBrew(data) {
     const progress = state.time / state.run.times.at(-1);
     state.run = run;
     state.water = null;
-    press($$("[data-moka-run]"), $(`[data-moka-run="${id}"]`));
+    for (const button of $$("[data-moka-run]")) button.setAttribute("aria-pressed", String(button.dataset.mokaRun === id));
     slider.max = run.times.at(-1);
     $("[data-moka-settings]").textContent = `${run.grind} µm grind, ${Math.round(run.porosity * 100)}% porosity, ${run.stove} W stove`;
     for (const name of ["first", "gurgle"]) $(`[data-moka-total=${name}]`).textContent = Math.round(run[name]);
@@ -151,6 +181,7 @@ function startBrew(data) {
     $("[data-moka-total=extraction]").textContent = run.extraction.toFixed(1);
     updateChart();
     setTime(progress * run.times.at(-1));
+    onRun(run);
     return loadFrames();
   }
 
@@ -186,14 +217,8 @@ function startBrew(data) {
 
   async function startViewer() {
     try {
-      const [{ BrewViewer }, buffer] = await Promise.all([import("./viewer.js"), binary("mesh")]);
-      const { vertices, indices, cutIndices } = data.mesh;
-      viewer = new BrewViewer($("[data-moka-view]"), {
-        positions: new Float32Array(buffer, 0, vertices * 3),
-        index: new Uint32Array(buffer, vertices * 12, indices),
-        zones: new Uint8Array(buffer, vertices * 12 + indices * 4, vertices),
-        cutIndices,
-      });
+      const { BrewViewer, mesh } = await load3D();
+      viewer = new BrewViewer($("[data-moka-view]"), mesh);
     } catch (error) {
       status.textContent = "The 3D view needs WebGL and a recent browser. The curves and the estimate still work.";
       console.error(error);
@@ -221,12 +246,27 @@ function startBrew(data) {
     }
   }).observe($("[data-moka-view]"));
 
-  return async (id) => {
-    resume = false;
-    setPlaying(false);
-    setTime(0);
-    await selectRun(id);
-    setPlaying(true);
+  const scrollToPot = () => {
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    $("[data-moka-view]").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
+  };
+  return {
+    pick: selectRun,
+    async watch(id) {
+      resume = false;
+      setPlaying(false);
+      setTime(0);
+      scrollToPot();
+      await selectRun(id);
+      setPlaying(true);
+    },
+    async seek(id, time) {
+      resume = false;
+      setPlaying(false);
+      scrollToPot();
+      await selectRun(id);
+      setTime(time);
+    },
   };
 }
 
@@ -280,11 +320,7 @@ function startEstimate(data, watch) {
   }
 
   for (const input of Object.values(inputs)) input.addEventListener("input", update);
-  button.addEventListener("click", () => {
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    $("[data-moka-view]").scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "center" });
-    watch(nearest.id);
-  });
+  button.addEventListener("click", () => watch(nearest.id));
   update();
 }
 
@@ -293,7 +329,17 @@ fetch(`${base}/runs.json`)
     if (!response.ok) throw new Error(`runs.json: ${response.status}`);
     return response.json();
   })
-  .then((data) => startEstimate(data, startBrew(data)))
+  .then((data) => {
+    const kit = tools(data);
+    const followers = [startPath(kit), startTaste(kit, (id) => brew.pick(id))];
+    const brew = startBrew(kit, (run) => followers.forEach((follow) => follow(run)));
+    startEstimate(data, brew.watch);
+    for (const button of $$("[data-moka-seek]")) {
+      button.addEventListener("click", () => brew.seek("baseline", Number(button.dataset.mokaSeek)));
+    }
+    startFlow(kit);
+    startRace(kit);
+  })
   .catch((error) => {
     $("[data-moka-status]").textContent = "The simulations could not be loaded. Reload the page to try again.";
     console.error(error);

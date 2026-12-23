@@ -37,6 +37,11 @@ The baseline is 150 ml of water at 20 °C and 16 g of coffee on a 400 W stove. E
 
 The pot is a sealed boiler with a funnel that reaches almost to its floor. As the water heats, vapour and expansion push it up the funnel, through the coffee and into the upper chamber. When the water level falls below the funnel, steam bursts through with it. That is the gurgle.
 
+<figure class="moka-picture">
+  <img src="/assets/img/projects/moka-lab-schematic.png" width="1235" height="940" loading="lazy" alt="Cross-section of the pot while heating, with all the water in the boiler, and while brewing, with steam pushing it up the funnel, through the coffee and out of the column">
+  <figcaption>The simulated pot while it heats and while it brews.</figcaption>
+</figure>
+
 <div class="moka-table" markdown="1">
 
 | Part          | Model                                                                                                                                     |
@@ -50,12 +55,17 @@ The pot is a sealed boiler with a funnel that reaches almost to its floor. As th
 
 </div>
 
+<figure class="moka-picture">
+  <img src="/assets/img/projects/moka-lab-mesh.png" width="1348" height="898" loading="lazy" alt="The computational mesh: a cut-open 3D view, a vertical slice and two horizontal slices, coloured by part of the pot">
+  <figcaption>The mesh, coloured by part of the pot. Only the 60° sector between the red lines is solved.</figcaption>
+</figure>
+
 The baseline takes 5.8 hours on a Raspberry Pi 5. The estimate above skips that: it is a set of power laws in stove power, bed permeability and grain size, fitted to the seven runs.
 
 ## How far to trust it
 
 - **It has not been compared with a real brew yet.** There is no measured pressure, flow or temperature behind it, so use it to compare settings rather than to predict your own pot.
-- **The extraction model is not calibrated.** Its diffusion rate was set so that the baseline gives a typical 20%.
+- **The extraction model is not calibrated.** Its diffusion rate was set so that the baseline gives a typical 20%. The taste curves are redrawn from a snapshot every 2 seconds and scaled to end at the result of the full run, a change of less than 2%.
 - **The numerics are steady.** A mesh 1.33 times finer, half the time step and a slower boiling rate move the timings by 5% or less, which is smaller than the effects above.
 - **The pot is generic.** It has the typical dimensions of a 3-cup pot, not those of one brand.
 
