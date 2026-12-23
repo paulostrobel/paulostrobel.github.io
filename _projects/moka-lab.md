@@ -12,7 +12,7 @@ expertise:
   - Computational Fluid Dynamics
   - Multiphysics Simulations
   - Software Development
-redirect: /labs/ # the project cards link straight to Labs
+redirect: /labs/ # the project cards link straight to CoffeeLabs
 ---
 
-This simulation is in [Labs](/labs/).
+This simulation is in [CoffeeLabs](/labs/).
