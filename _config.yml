@@ -371,9 +371,6 @@ imagesloaded:
   integrity: "sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc="
 img-comparison-slider:
   version: "8.0.6"
-jquery:
-  version: "3.6.0"
-  integrity: "sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
 leaflet:
   version: "1.9.4"
   integrity:
@@ -409,6 +406,15 @@ vega-embed:
 vega-lite:
   version: "5.16.3"
   integrity: "sha256-TvBvIS5jUN4BSy009usRjNzjr9qTjsYsZsxLqfHaOc8="
+
+# The templates read library URLs from here. Bootstrap needs jQuery, for example to open the phone menu.
+third_party_libraries:
+  jquery:
+    version: "3.6.0"
+    url:
+      js: "https://cdn.jsdelivr.net/npm/jquery@{{version}}/dist/jquery.min.js"
+    integrity:
+      js: "sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
 
 # -----------------------------------------------------------------------------
 # Get external JSON data

@@ -1,4 +1,9 @@
 $(document).ready(function () {
+  // close the phone menu after a tap on a link, so it doesn't cover the section it jumps to
+  $("#navbarNav .nav-link:not(.dropdown-toggle)").click(function () {
+    $("#navbarNav.show").collapse("hide");
+  });
+
   // add toggle functionality to abstract, award and bibtex buttons
   $("a.abstract").click(function () {
     $(this).parent().parent().find(".abstract.hidden").toggleClass("open");
