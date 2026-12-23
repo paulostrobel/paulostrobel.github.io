@@ -1,0 +1,35 @@
+# Labels of the moka pot page (_includes/moka_lab.liquid). The ids match assets/moka-lab/runs.json.
+runs:
+  - id: baseline
+    name: Baseline
+  - id: fine
+    name: Finer grind
+  - id: coarse
+    name: Coarser grind
+  - id: hard
+    name: Harder tamp
+  - id: light
+    name: Lighter tamp
+  - id: low
+    name: Low heat
+  - id: high
+    name: High heat
+results:
+  - id: first
+    name: First coffee
+    unit: s
+  - id: gurgle
+    name: Gurgle
+    unit: s
+  - id: peak
+    name: Peak pressure
+    unit: bar
+  - id: cup
+    name: Coffee
+    unit: ml
+  - id: ey
+    name: Extraction
+    unit: "%"
+  - id: strength
+    name: Strength
+    unit: "%"

@@ -1,0 +1,123 @@
+{% comment %}
+  Moka pot tools: the 3D brew with its curves, and the instant estimate (assets/js/moka-lab/main.js).
+  The data in assets/moka-lab comes from mokaLab/exportWeb.py in mokaPot3D.
+{% endcomment %}
+<div class="moka-lab" data-moka-lab="{{ '/assets/moka-lab' | relative_url }}">
+  <noscript><p>The interactive brew needs JavaScript. The results are in the table below.</p></noscript>
+
+  <section class="moka-brew" aria-labelledby="moka-brew-title">
+    <h2 id="moka-brew-title">Watch it brew</h2>
+    <p>Seven simulated brews, from cold water to the gurgle. Drag the pot to turn it.</p>
+
+    <div class="moka-choices" role="group" aria-label="Simulated brew">
+      {% for run in site.data.moka_lab.runs %}
+        <button type="button" class="moka-choice" data-moka-run="{{ run.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+          {{ run.name }}
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="moka-panel">
+      <div class="moka-stage">
+        <div
+          class="moka-view"
+          data-moka-view
+          role="img"
+          aria-label="3D moka pot, cut open, with the water moving from the boiler up through the coffee"
+        ></div>
+        <p class="moka-status" data-moka-status role="status">Loading the simulation…</p>
+        <div class="moka-fields" role="group" aria-label="Colour the water by">
+          <button type="button" class="moka-choice" data-moka-field="temperature" aria-pressed="true">Temperature</button>
+          <button type="button" class="moka-choice" data-moka-field="speed" aria-pressed="false">Speed</button>
+          <button type="button" class="moka-choice" data-moka-field="pressure" aria-pressed="false">Pressure</button>
+        </div>
+        <div class="moka-scale">
+          <span data-moka-low></span>
+          <span class="moka-scale-bar" data-moka-scale aria-hidden="true"></span>
+          <span data-moka-high></span>
+        </div>
+      </div>
+
+      <div class="moka-readings">
+        <p class="moka-clock"><span data-moka-clock>0 s</span> <span data-moka-stage>Heating</span></p>
+        <dl class="moka-now">
+          <div>
+            <dt>Boiler</dt>
+            <dd><span data-moka-now="temperature"></span> °C</dd>
+          </div>
+          <div>
+            <dt>Pressure</dt>
+            <dd><span data-moka-now="pressure"></span> bar</dd>
+          </div>
+          <div>
+            <dt>Coffee</dt>
+            <dd><span data-moka-now="coffee"></span> ml</dd>
+          </div>
+        </dl>
+
+        <div class="moka-curves" role="group" aria-label="Curve">
+          <button type="button" class="moka-choice" data-moka-curve="pressure" aria-pressed="true">Pressure, bar</button>
+          <button type="button" class="moka-choice" data-moka-curve="coffee" aria-pressed="false">Coffee, ml</button>
+          <button type="button" class="moka-choice" data-moka-curve="temperature" aria-pressed="false">Boiler, °C</button>
+        </div>
+        <svg class="moka-chart" data-moka-chart role="img" aria-label="The chosen curve over time for the seven brews"></svg>
+
+        <p class="moka-summary">
+          <span data-moka-settings></span>. First coffee at <span data-moka-total="first"></span> s, gurgle at
+          <span data-moka-total="gurgle"></span> s, <span data-moka-total="cup"></span> ml in the pot, <span data-moka-total="extraction"></span>%
+          extraction.
+        </p>
+      </div>
+
+      <div class="moka-player">
+        <button type="button" class="moka-play" data-moka-play data-playing="false" aria-label="Play the brew">
+          <svg aria-hidden="true" viewBox="0 0 18 18">
+            <path class="moka-icon-play" d="M6 3.5v11l8.5-5.5z"></path>
+            <path class="moka-icon-pause" d="M5 4h3v10H5zM10 4h3v10h-3z"></path>
+          </svg>
+        </button>
+        <input type="range" data-moka-time min="0" max="168" step="0.1" value="0" aria-label="Time in the brew">
+      </div>
+    </div>
+  </section>
+
+  <section class="moka-estimate" aria-labelledby="moka-estimate-title">
+    <h2 id="moka-estimate-title">Brew your own</h2>
+    <p>
+      Set the grind, the tamp and the stove. The estimate is fitted to the seven simulations, so it answers at once. It is least certain when you
+      change several settings together.
+    </p>
+
+    <div class="moka-panel">
+      <div class="moka-inputs">
+        <label>
+          <span>Grind</span> <output data-moka-setting="grind"></output>
+          <input type="range" data-moka-input="grind" min="7" max="12" step="0.1" value="9.2">
+          <span class="moka-ends"><span>Finer</span><span>Coarser</span></span>
+        </label>
+        <label>
+          <span>Tamp</span> <output data-moka-setting="tamp"></output>
+          <input type="range" data-moka-input="tamp" min="35" max="45" step="1" value="40">
+          <span class="moka-ends"><span>Lighter</span><span>Harder</span></span>
+        </label>
+        <label>
+          <span>Stove</span> <output data-moka-setting="stove"></output>
+          <input type="range" data-moka-input="stove" min="300" max="600" step="10" value="400">
+          <span class="moka-ends"><span>Low heat</span><span>High heat</span></span>
+        </label>
+        <button type="button" class="btn btn-outline-primary" data-moka-watch>Watch the closest simulation</button>
+      </div>
+
+      <dl class="moka-results">
+        {% for result in site.data.moka_lab.results %}
+          <div>
+            <dt>{{ result.name }}</dt>
+            <dd><span data-moka-result="{{ result.id }}"></span> {{ result.unit }}</dd>
+            <dd class="moka-range"><span data-moka-range="{{ result.id }}"></span></dd>
+          </div>
+        {% endfor %}
+      </dl>
+    </div>
+  </section>
+</div>
+<script type="module" src="{{ '/assets/js/moka-lab/main.js' | relative_url | bust_file_cache }}"></script>
