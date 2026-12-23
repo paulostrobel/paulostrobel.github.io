@@ -14,3 +14,5 @@ _scripts/*
 _data/citations.yml
 # Ignore figure.html due to complex Liquid syntax
 _includes/figure.html
+# Exported by mokaLab/exportWeb.py in mokaPot3D
+assets/moka-lab/runs.json
