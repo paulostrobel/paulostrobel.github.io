@@ -16,9 +16,14 @@
   </head>
 
   <!-- Body -->
-  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %}">
+  <body class="{% if site.navbar_fixed %}fixed-top-nav{% endif %} {% unless site.footer_fixed %}sticky-bottom-footer{% endunless %} {% if page.hero %}home-page{% endif %}">
     <!-- Header -->
     {% include header.liquid %}
+
+    {% if page.hero %}
+      <!-- Full-width hero -->
+      {% include hero.liquid %}
+    {% endif %}
 
     <!-- Content -->
     <div class="container mt-5" role="main">

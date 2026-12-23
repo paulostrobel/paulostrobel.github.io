@@ -4,16 +4,23 @@ title: About
 permalink: /
 subtitle: CFD Engineer | PhD in Aerospace Engineering
 
-profile:
-  align: right
-  image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>PhD in Aerospace Engineering</p>
-    <p>CFD & Thermal Optimization</p>
+hero:
+  image: assets/img/prof_pic_square.jpg
+  image_alt: Paulo Strobel in front of a jet engine fan
+  intro: I am a Mechanical Engineer with a PhD from Cranfield University and over 10 years of experience in CFD. I am open to consulting projects and research collaborations.
+
+expertise: # filter tags above the projects; each project lists its own under "expertise"
+  - Computational Fluid Dynamics
+  - Data Center Thermal Optimization
+  - HVAC Systems Analysis
+  - Multiphysics Simulations
+  - Thermal Management
+  - Rotor Aerodynamics
+  - Aerodynamic Optimization
+  - Software Development
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+social: true # includes social icons next to the hero buttons
 
 announcements:
   enabled: false # includes a list of news items
@@ -26,45 +33,11 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-<section id="about" class="page-section">
-
-<p class="lead-intro">I am a Mechanical Engineer with a PhD in Aerospace Engineering from Cranfield University. With over 10 years of experience in CFD, I specialize in delivering efficient solutions through advanced computational modeling.</p>
-
-<p>I work with industry-leading CFD tools to solve challenging fluid dynamics problems and deliver innovative solutions.</p>
-
-<p>I am open to CFD consulting projects and research collaborations in thermal optimization, HVAC systems, and multiphysics simulations.</p>
-
-<p class="expertise-label">Areas of expertise</p>
-<ul class="expertise-tags">
-  <li>Computational Fluid Dynamics</li>
-  <li>Data Center Thermal Optimization</li>
-  <li>HVAC Systems Analysis</li>
-  <li>Multiphysics Simulations</li>
-  <li>Thermal Management</li>
-  <li>Rotor Aerodynamics</li>
-  <li>Aerodynamic Optimization</li>
-  <li>Software Development</li>
-</ul>
-
-<p class="hero-cta">
-  <a href="mailto:{{ site.data.socials.email | encode_email }}" class="btn btn-primary">Get in touch</a>
-  <a href="/projects/" class="btn btn-outline-primary">See my work</a>
-</p>
-
-</section>
-
 <section id="projects" class="page-section">
 
 <h2 class="section-heading"><a href="/projects/">Projects</a></h2>
 
-<div class="projects">
-  {% assign sorted_projects = site.projects | sort: "importance" %}
-  <div class="row row-cols-1 row-cols-md-3">
-    {% for project in sorted_projects limit: 6 %}
-      {% include projects.liquid %}
-    {% endfor %}
-  </div>
-</div>
+{% include project_filter.liquid limit=6 %}
 
 <p class="section-more">
   <a href="/projects/" class="btn btn-sm btn-outline-primary">View All Projects →</a>

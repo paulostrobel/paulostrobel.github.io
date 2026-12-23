@@ -6,7 +6,13 @@ description: Developed a modular multi-fidelity simulation framework for next-ge
 img: /assets/img/projects/landone-thumb.png
 importance: 0
 category: work
-client: Airbus/Cranfield University
+client: Airbus / Cranfield University
+short_title: LANDOne landing gear
+result: 30.3% more efficient orifice geometry
+expertise:
+  - Computational Fluid Dynamics
+  - Multiphysics Simulations
+  - Software Development
 ---
 
 ## Client Profile

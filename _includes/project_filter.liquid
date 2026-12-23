@@ -1,0 +1,40 @@
+{% comment %}
+  Homepage projects with expertise tags that filter them (assets/js/project-filter.js).
+  Tags come from "expertise" in the page front matter; each project lists its own under "expertise".
+  The first include.limit projects show by default, the rest only when a tag matches them.
+{% endcomment %}
+{% assign projects = site.projects | sort: 'importance' %}
+<div class="project-filter" data-limit="{{ include.limit }}">
+  <div class="project-tags" role="group" aria-label="Filter projects by expertise">
+    {% for area in page.expertise %}
+      <button type="button" class="project-tag" aria-pressed="false">{{ area }}</button>
+    {% endfor %}
+  </div>
+  <div class="project-status">
+    <span role="status">Showing {{ projects.size | at_most: include.limit }} of {{ projects.size }}. Pick an area to filter.</span>
+    <button type="button" class="project-clear" hidden>Clear</button>
+  </div>
+  <div class="project-grid">
+    {% for project in projects %}
+      <a
+        class="project-tile"
+        href="{% if project.redirect %}{{ project.redirect }}{% else %}{{ project.url | relative_url }}{% endif %}"
+        data-expertise="{{ project.expertise | join: '|' | escape }}"
+        {% if forloop.index > include.limit %}
+          hidden
+        {% endif %}
+      >
+        {% if project.img %}
+          {% include figure.liquid loading="lazy" path=project.img sizes="310px" alt="" class="project-tile-img" %}
+        {% endif %}
+        <div class="project-tile-body">
+          <h3>{{ project.short_title | default: project.title }}</h3>
+          <p>{{ project.result | default: project.description }}</p>
+          {% if project.client %}
+            <p class="project-tile-client">{{ project.client }}</p>
+          {% endif %}
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</div>

@@ -1,0 +1,445 @@
+/*******************************************************************************
+ * Homepage: hero with flow background, and filterable projects
+ ******************************************************************************/
+
+$home-line: #c9daeb;
+$home-tint: #f1f6fb;
+$home-muted: #55606e;
+
+// White glow that keeps text readable over the streamlines
+@mixin text-backing($alpha, $blur: 14px, $spread: 4px) {
+  background: rgba($white-color, $alpha);
+  box-shadow: 0 0 $blur $spread rgba($white-color, $alpha);
+}
+
+// Wider than the text pages, so each card's result fits on one line
+.home-page .container {
+  max-width: 1080px;
+}
+
+// ---------------------------------------------------------------------------
+// Hero
+// ---------------------------------------------------------------------------
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: -56px; // runs behind the fixed navbar
+  padding-top: 56px;
+  cursor: crosshair;
+}
+
+.hero-flow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 86%, transparent);
+}
+
+.hero-content {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem 4rem;
+  padding-top: 3rem;
+  padding-bottom: 3.5rem;
+}
+
+.hero-person {
+  flex: 1 1 320px;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.hero-photo {
+  width: 280px;
+  height: 280px;
+
+  figure {
+    margin: 0;
+  }
+
+  .hero-photo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+}
+
+.hero-title {
+  @include text-backing(0.75);
+  text-align: center;
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2.5rem, 6vw, 3.75rem);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    color: var(--global-theme-color);
+  }
+}
+
+.hero-intro {
+  @include text-backing(0.7, 16px, 8px);
+  margin: 0;
+  font-size: 1.375rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+
+  .btn {
+    margin: 0;
+    padding: 0.625rem 1.375rem;
+    font-size: 1rem;
+  }
+
+  .btn-outline-primary:not(:hover):not(:focus) {
+    background-color: var(--global-bg-color) !important;
+  }
+
+  .contact-icons {
+    @include text-backing(0.75);
+    display: flex;
+    font-size: 1.6rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      color: $home-muted;
+
+      &:hover {
+        color: var(--global-theme-color);
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Flow controls
+// ---------------------------------------------------------------------------
+.flow-controls {
+  align-self: flex-start;
+  max-width: 100%;
+  margin: -1.75rem 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.375rem;
+  cursor: default;
+}
+
+.flow-bar {
+  display: flex;
+  padding: 3px;
+  background: var(--global-bg-color);
+  border: 1px solid $home-line;
+  border-radius: 999px;
+}
+
+.flow-group {
+  display: flex;
+  align-items: center;
+
+  + .flow-group::before {
+    content: "";
+    width: 1px;
+    height: 20px;
+    margin: 0 4px;
+    background: $home-line;
+  }
+}
+
+.flow-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: $accent-color-dark;
+  transition: background-color 0.15s;
+
+  &:hover {
+    box-shadow: inset 0 0 0 1px $accent-color;
+  }
+
+  &[aria-pressed="true"] {
+    background: $accent-color;
+    color: $white-color;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.flow-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 0.75rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: rgba($white-color, 0.75);
+  font-size: 0.8125rem;
+  color: $home-muted;
+
+  span {
+    color: inherit;
+  }
+}
+
+.flow-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+
+  .flow-controls[data-view="lines"] & {
+    display: none;
+  }
+}
+
+.flow-scale-bar {
+  width: 56px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #82a8cf, #ffffff, #edb087);
+
+  .flow-controls[data-view="speed"] & {
+    background: linear-gradient(90deg, #ffffff, #719bc7);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Navbar over the flow (class set by flow-background.js at the top of the page)
+// ---------------------------------------------------------------------------
+.navbar.navbar-over-flow {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  opacity: 1;
+  pointer-events: none; // lets the pointer reach the flow between the links
+
+  .navbar-nav,
+  .navbar-toggler {
+    pointer-events: auto;
+  }
+
+  .navbar-nav {
+    @include text-backing(0.82, 14px, 6px);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Projects with expertise filter
+// ---------------------------------------------------------------------------
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tag {
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid $home-line;
+  border-radius: 999px;
+  background: $home-tint;
+  color: $accent-color-dark;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    border-color: $accent-color;
+  }
+
+  &[aria-pressed="true"] {
+    background: $accent-color;
+    border-color: $accent-color;
+    color: $white-color;
+  }
+}
+
+.project-status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin: 0.5rem 0 1rem;
+  font-size: 0.9375rem;
+  color: $home-muted;
+
+  span {
+    color: inherit;
+  }
+}
+
+.project-clear {
+  min-height: 44px;
+  padding: 0 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--global-theme-color);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  align-content: start;
+  gap: 1.5rem;
+  min-height: 540px; // two rows, so the page below does not jump when filtering
+}
+
+.project-tile {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #dfe5ec;
+  border-radius: 12px;
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    border-color: $accent-color;
+    box-shadow: 0 6px 20px rgba($accent-color-dark, 0.1);
+    color: var(--global-text-color);
+    text-decoration: none;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .project-tile-img {
+    display: block;
+    width: 100%;
+    height: 168px;
+    padding: 14px;
+    object-fit: contain;
+  }
+}
+
+.project-tile-body {
+  flex: 1;
+  padding: 0.875rem 1.125rem 1.125rem;
+  border-top: 1px solid #edf1f5;
+
+  h3 {
+    margin: 0 0 0.25rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .project-tile-client {
+    margin-top: 0.25rem;
+    font-size: 0.8125rem;
+    color: $home-muted;
+  }
+}
+
+.flow-button,
+.project-tag,
+.project-clear,
+.project-tile {
+  &:focus-visible {
+    outline: 3px solid $accent-color;
+    outline-offset: 3px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Small screens
+// ---------------------------------------------------------------------------
+@media (max-width: 575.98px) {
+  // The open menu needs a solid background
+  .navbar.navbar-over-flow .navbar-collapse {
+    background: var(--global-bg-color);
+  }
+}
+
+@media (max-width: 700px) {
+  .hero-photo {
+    width: 220px;
+    height: 220px;
+  }
+
+  .flow-controls {
+    order: 1; // after the buttons
+    width: 100%;
+    margin: 0;
+    align-items: flex-start;
+  }
+
+  .flow-button {
+    width: min(44px, 9.5vw - 3px);
+    height: 44px;
+  }
+
+  .project-tags {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -15px; // to the edges of the container
+    padding: 4px 15px 8px;
+  }
+
+  .project-tag {
+    flex: none;
+  }
+
+  .project-grid {
+    min-height: 0;
+  }
+}

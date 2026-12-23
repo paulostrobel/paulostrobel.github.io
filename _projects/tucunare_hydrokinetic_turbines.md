@@ -6,6 +6,13 @@ img: /assets/img/projects/tucunare-thumb.png
 importance: 100
 category: work
 client: Eletronorte / University of Brasília
+short_title: Tucunaré river turbine
+result: Diffuser lifts power coefficient 55%
+expertise:
+  - Computational Fluid Dynamics
+  - Multiphysics Simulations
+  - Rotor Aerodynamics
+  - Aerodynamic Optimization
 ---
 
 ## Project Overview
