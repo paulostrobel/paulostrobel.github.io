@@ -387,6 +387,224 @@ $moka-muted: #55606e;
   }
 }
 
+.moka-strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+
+  button {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.5rem;
+    border: 1px solid $moka-line;
+    border-radius: 12px;
+  }
+
+  button:hover img {
+    border-color: $accent-color;
+  }
+
+  strong {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  span {
+    color: $moka-muted;
+  }
+}
+
+.moka-note {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid $moka-line;
+}
+
+.moka-scale-speed {
+  background: linear-gradient(90deg, #3d93d9, #1c56a6, #7b3aa8, #d42f3c);
+}
+
+.moka-scale-temperature {
+  background: linear-gradient(90deg, #2f6fb5, #86c5e3, #f7a94a, #c92a12);
+}
+
+.moka-scale-air {
+  width: 18px;
+  height: 3px;
+  margin-left: 0.75rem;
+  background: #9ea6b0;
+}
+
+.moka-race .moka-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.moka-side {
+  padding: 1rem 1.25rem;
+  background: linear-gradient(#f7fafd, #e9f0f7);
+
+  & + & {
+    border-left: 1px solid $moka-line;
+  }
+
+  label {
+    margin: 0;
+  }
+
+  select {
+    min-height: 44px;
+    padding: 0 0.75rem;
+    border: 1px solid $moka-line;
+    border-radius: 8px;
+    background: var(--global-bg-color);
+    color: $accent-color-dark;
+    font-weight: 500;
+  }
+}
+
+.moka-side-view {
+  height: 420px;
+  margin: 0.75rem 0;
+  cursor: grab;
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.moka-race-clock {
+  min-width: 3.5rem;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.moka-figure {
+  position: relative;
+  padding: 1rem 1rem 0.75rem;
+
+  .moka-scale {
+    position: static;
+    margin-top: 0.5rem;
+  }
+}
+
+.moka-path-plot {
+  display: block;
+  width: 100%;
+  height: 480px;
+
+  text {
+    font-size: 12px;
+    fill: $moka-muted;
+  }
+
+  .moka-mark {
+    font-weight: 600;
+    fill: var(--global-text-color);
+  }
+
+  .moka-cursor {
+    stroke: var(--global-text-color);
+    stroke-dasharray: 3 3;
+  }
+}
+
+.moka-plots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  strong {
+    font-weight: 600;
+  }
+
+  .moka-chart {
+    flex: none;
+    height: 260px;
+  }
+}
+
+.moka-scatter {
+  cursor: default;
+}
+
+.moka-point {
+  cursor: pointer;
+
+  circle {
+    fill: #a9b8c8;
+  }
+
+  .moka-point-hit {
+    fill: transparent;
+  }
+
+  &.is-selected {
+    circle:not(.moka-point-hit) {
+      fill: var(--global-theme-color);
+    }
+
+    text {
+      font-weight: 600;
+      fill: var(--global-text-color);
+    }
+  }
+}
+
+.moka-picture {
+  margin: 1.5rem 0;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+    border: 1px solid $moka-line;
+    border-radius: 12px;
+    background: $white-color;
+  }
+
+  figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    color: $moka-muted;
+  }
+}
+
 .moka-video {
   display: block;
   width: 100%;
@@ -395,7 +613,46 @@ $moka-muted: #55606e;
   border-radius: 12px;
 }
 
+@media (max-width: 991.98px) {
+  .moka-plots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 767.98px) {
+  .moka-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .moka-side {
+    padding: 0.75rem;
+
+    select {
+      width: 100%;
+    }
+
+    .moka-now {
+      grid-template-columns: 1fr;
+
+      div {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      dd {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .moka-side-view {
+    height: 300px;
+  }
+
+  .moka-path-plot {
+    height: 420px;
+  }
+
   .moka-brew .moka-panel,
   .moka-estimate .moka-panel {
     grid-template-columns: minmax(0, 1fr);

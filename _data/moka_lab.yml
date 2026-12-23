@@ -33,3 +33,32 @@ results:
   - id: strength
     name: Strength
     unit: "%"
+# Pictures of the baseline, assets/moka-lab/brew-<time>.webp
+moments:
+  - time: 20
+    text: Cold water in the boiler
+  - time: 80
+    text: Water climbs into the coffee
+  - time: 118
+    text: First coffee climbs the spout
+  - time: 140
+    text: Full flow
+  - time: 154
+    text: Steam breaks through in the gurgle
+  - time: 168
+    text: The brew is over
+# Moments with flow lines, assets/moka-lab/flow-<time>.bin
+flows:
+  - time: 60
+    name: Heating
+    text: The heated water turns over in the boiler, and a little of it already creeps up the funnel into the coffee.
+  - time: 118
+    name: First coffee
+    text: The water has crossed the coffee bed, straight up and evenly, and the first of it is on its way up the spout.
+  - time: 140
+    name: Full flow
+    open: true
+    text: The pressure drives a steady stream. In the funnel and the spout it runs at about 0.06 m/s, five times faster than in the boiler.
+  - time: 156
+    name: Gurgle
+    text: The last water rushes up the funnel with steam behind it, and the jet from the spout churns the coffee in the upper chamber.

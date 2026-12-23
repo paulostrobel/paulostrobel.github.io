@@ -1,4 +1,5 @@
-// Line chart of every run on one clock, with the shown run in front and a cursor at the shown time.
+// Line chart of every run on one x axis, with the shown run in front and a cursor at the shown x.
+// By default x is the time of the brew.
 const NS = "http://www.w3.org/2000/svg";
 const MARGIN = { left: 38, right: 10, top: 10, bottom: 26 };
 
@@ -11,10 +12,11 @@ function add(parent, tag, attributes, text) {
 }
 
 export class BrewChart {
-  constructor(svg, runs, { onTime, onPick }) {
+  constructor(svg, runs, { onTime, onPick, tMax, zero = "0 s", hover = false }) {
     this.svg = svg;
     this.runs = runs;
-    this.tMax = Math.max(...runs.map((r) => r.times.at(-1)));
+    this.tMax = tMax || Math.max(...runs.map((r) => r.times.at(-1)));
+    this.zero = zero;
     this.onPick = onPick;
 
     const toTime = (event) => {
@@ -28,7 +30,7 @@ export class BrewChart {
       svg.setPointerCapture(event.pointerId);
       onTime(toTime(event));
     });
-    svg.addEventListener("pointermove", (event) => dragging && onTime(toTime(event)));
+    svg.addEventListener("pointermove", (event) => (dragging || hover) && onTime(toTime(event)));
     for (const type of ["pointerup", "pointercancel"]) svg.addEventListener(type, () => (dragging = false));
     new ResizeObserver(() => this.draw()).observe(svg);
   }
@@ -59,7 +61,7 @@ export class BrewChart {
       add(this.svg, "text", { x: MARGIN.left - 6, y: this.y(v) + 4, "text-anchor": "end" }, v);
     }
     for (let t = 0; t <= this.tMax; t += 50) {
-      add(this.svg, "text", { x: this.x(t), y: this.height - 8, "text-anchor": "middle" }, t ? t : "0 s");
+      add(this.svg, "text", { x: this.x(t), y: this.height - 8, "text-anchor": "middle" }, t ? t : this.zero);
     }
     const path = (run) => {
       const { t, y } = this.series(run);
