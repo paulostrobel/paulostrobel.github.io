@@ -1,4 +1,4 @@
-// The moka pot page (_projects/moka-lab.md): the 3D brew with its curves, and the instant estimate.
+// The moka pot page (_pages/labs.md): the 3D brew with its curves, and the instant estimate.
 import { BrewChart } from "./chart.js";
 
 const SPEED = 7; // seconds of brew per second of playback

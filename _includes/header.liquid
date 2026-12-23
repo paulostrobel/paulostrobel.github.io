@@ -112,9 +112,10 @@
                     {%- assign url = p.url -%}
                   {%- endif %}
                   {%- comment -%}
-                    Use anchor links when on homepage for sections that exist on the page
+                    Use anchor links when on homepage for sections that exist on the page.
+                    Pages with nav_direct have no section there, so they get a normal link.
                   {%- endcomment -%}
-                  {%- if page.permalink == '/' and p.title != 'blog' -%}
+                  {%- if page.permalink == '/' and p.title != 'blog' and p.nav_direct != true -%}
                     {%- assign section_id = p.title | downcase -%}
                     <a class="nav-link" href="#{{ section_id }}">
                       {{- p.title }}
