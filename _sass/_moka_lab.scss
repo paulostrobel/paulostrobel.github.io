@@ -387,6 +387,14 @@ $moka-muted: #55606e;
   }
 }
 
+.moka-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid $moka-line;
+  border-radius: 12px;
+}
+
 @media (max-width: 767.98px) {
   .moka-brew .moka-panel,
   .moka-estimate .moka-panel {

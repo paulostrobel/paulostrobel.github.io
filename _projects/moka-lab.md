@@ -64,3 +64,11 @@ The baseline takes 5.8 hours on a Raspberry Pi 5. The estimate above skips that:
 - **The extraction model is not calibrated.** Its diffusion rate was set so that the baseline gives a typical 20%.
 - **The numerics are steady.** A mesh 1.33 times finer, half the time step and a slower boiling rate move the timings by 5% or less, which is smaller than the effects above.
 - **The pot is generic.** It has the typical dimensions of a 3-cup pot, not those of one brand.
+
+## From green bean to cup
+
+The moka pot is one part of a larger project. This 70-second video shows the rest: roasting, grinding, two hand presses and an espresso shot followed grain by grain. It has captions and no sound.
+
+<video class="moka-video" controls preload="none" playsinline poster="/assets/img/projects/moka-lab-video.jpg" aria-label="Captioned tour of the coffee simulations, from roasting to espresso">
+  <source src="/assets/video/moka-lab-full-project.mp4" type="video/mp4">
+</video>
