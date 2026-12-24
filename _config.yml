@@ -229,7 +229,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt"]
+  exclude: ["robots.txt", "assets/drone-labs/workbench.html"] # the demo is one large file that is already compact
   uglifier_args:
     harmony: true
 

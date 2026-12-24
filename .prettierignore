@@ -16,3 +16,5 @@ _data/citations.yml
 _includes/figure.html
 # Exported by mokaLab/exportWeb.py in mokaPot3D
 assets/moka-lab/runs.json
+# Exported by app/export_web.py in DRONE_SUI_ENDURANCE
+assets/drone-labs

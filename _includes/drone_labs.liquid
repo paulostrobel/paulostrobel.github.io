@@ -1,0 +1,387 @@
+{% comment %}
+  DroneLabs tools: the wake, the ground slider, the comparison with measurements, the shapes and the quadrotor
+  (assets/js/drone-labs/main.js). The data in assets/drone-labs comes from app/export_web.py in DRONE_SUI_ENDURANCE.
+  Buttons, panels, tables and videos share the moka-* styles of CoffeeLabs (_sass/_moka_lab.scss).
+{% endcomment %}
+<div class="moka-lab drone-labs" data-drone-labs="{{ '/assets/drone-labs' | relative_url }}">
+  <noscript><p>The 3D views and charts need JavaScript. The results are in the table below.</p></noscript>
+
+  <section aria-label="A drone propeller and its wake">
+    <div class="moka-panel drone-split drone-hero">
+      <div class="moka-stage">
+        <div class="drone-view" data-drone-wake role="img" aria-label="3D drone propeller turning, with a slice through the air it pushes down"></div>
+        <p class="moka-status" data-drone-status role="status">Loading the simulation…</p>
+        <div class="moka-fields" role="group" aria-label="Colour the slice by">
+          <button type="button" class="moka-choice" data-drone-field="uz" aria-pressed="true">Downwash</button>
+          <button type="button" class="moka-choice" data-drone-field="vort" aria-pressed="false">Swirl</button>
+          <button type="button" class="moka-choice" data-drone-smoke aria-pressed="false">Smoke</button>
+        </div>
+        <div class="drone-probe" data-drone-probe hidden><span></span></div>
+        <div class="moka-scale">
+          <span data-drone-low></span>
+          <span class="moka-scale-bar" data-drone-ramp aria-hidden="true"></span>
+          <span data-drone-high></span>
+        </div>
+        <div class="drone-player">
+          <button type="button" class="moka-choice" data-drone-play>Pause</button>
+          <input type="range" min="0" max="35" step="any" value="0" aria-label="Angle of the propeller" data-drone-angle>
+          <span data-drone-out="angle">0°</span>
+        </div>
+      </div>
+      <div class="drone-side">
+        <p>
+          An 11-inch drone propeller (APC Slow Flyer 11x7) hovering at 5,000 RPM, simulated through its full rotation. It is played about 330 times
+          slower than real. Point at the air to read its speed, add smoke, or drag to turn the view.
+        </p>
+        <p class="drone-small">The smoke follows the simulated flow at one moment of the turn.</p>
+        <dl class="drone-numbers">
+          <div>
+            <dt>Thrust against measurement</dt>
+            <dd>−1.9%</dd>
+          </div>
+          <div>
+            <dt>Torque against measurement</dt>
+            <dd>+7.9%</dd>
+          </div>
+          <div>
+            <dt>Extra thrust close to the ground</dt>
+            <dd>+8.5%</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="drone-ground-title">
+    <h2 id="drone-ground-title">Fly it near the ground</h2>
+    <p>Close to the ground the air has less room to escape, and the same rotor speed gives more thrust. Move the propeller to see how much.</p>
+    <div class="moka-panel drone-split">
+      <div class="moka-stage drone-stage-low">
+        <div class="drone-view" data-drone-ground role="img" aria-label="3D propeller above a ground plane, at the chosen height"></div>
+        <p class="moka-status" data-drone-status role="status">Loading the propeller…</p>
+      </div>
+      <div class="drone-side">
+        <label class="drone-slider">
+          <span>Height above the ground</span>
+          <output><span data-drone-out="height"></span> <small data-drone-out="mm"></small></output>
+          <input type="range" min="-2" max="2" step="0.05" value="-1" data-drone-height>
+        </label>
+        <dl class="moka-now drone-now">
+          <div>
+            <dt>Thrust</dt>
+            <dd data-drone-out="thrust"></dd>
+          </div>
+          <div>
+            <dt>Against free air</dt>
+            <dd data-drone-out="change"></dd>
+          </div>
+        </dl>
+        <p class="drone-small" data-drone-out="kind"></p>
+        <div data-drone-ground-chart></div>
+      </div>
+    </div>
+    <figure class="moka-picture">
+      <video
+        class="moka-video"
+        controls
+        loop
+        muted
+        playsinline
+        preload="none"
+        poster="{{ '/assets/drone-labs/ground-wake.jpg' | relative_url }}"
+        aria-label="The wake of the propeller half a radius above the ground, spreading sideways along it"
+      >
+        <source src="{{ '/assets/drone-labs/ground-wake.mp4' | relative_url }}" type="video/mp4">
+      </video>
+      <figcaption>The time-accurate run at half a radius above the ground. The wake turns sideways and runs along the ground.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="drone-compare-title">
+    <h2 id="drone-compare-title">Compared with measurements</h2>
+    <div class="moka-choices" role="group" aria-label="Rotor">
+      <button type="button" class="moka-choice" data-drone-rotor="apc" aria-pressed="true">APC 11x7 propeller</button>
+      <button type="button" class="moka-choice" data-drone-rotor="ct" aria-pressed="false">Caradonna &amp; Tung rotor</button>
+      <button type="button" class="moka-choice" data-drone-rotor="sui" aria-pressed="false">SUI Endurance rotor</button>
+    </div>
+
+    <div class="moka-panel drone-compare" data-drone-panel="apc">
+      <p>
+        <strong class="drone-label is-good">Validated</strong> Both methods land within 4% of the measured thrust. Torque is 8% high with both, most
+        likely because the model treats the air flow over these small blades as fully turbulent.
+      </p>
+      <div class="drone-charts is-three">
+        <div data-drone-chart="ct"></div>
+        <div data-drone-chart="cp"></div>
+        <div data-drone-chart="load"></div>
+      </div>
+    </div>
+
+    <div class="moka-panel drone-compare" data-drone-panel="ct" hidden>
+      <p>
+        <strong class="drone-label">Checked on a coarse mesh</strong> This helicopter model rotor, tested by NASA in 1981, is a standard check for
+        rotor simulations. The steady method gives 8% less thrust than the test, and the quick blade-element method 29% more.
+      </p>
+      <div class="drone-charts">
+        <div data-drone-chart="cl"></div>
+        <div>
+          <div data-drone-chart="section"></div>
+          <div class="moka-choices drone-stations" role="group" aria-label="Section, r/R">
+            {% assign stations = '0.5,0.68,0.8,0.89,0.96' | split: ',' %}
+            {% for station in stations %}
+              <button
+                type="button"
+                class="moka-choice"
+                data-drone-station="{{ station }}"
+                aria-pressed="{% if station == '0.8' %}true{% else %}false{% endif %}"
+              >
+                r/R {{ station }}
+              </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="moka-panel drone-compare" data-drone-panel="sui" hidden>
+      <p>
+        <strong class="drone-label is-open">To be re-run</strong> This early simulation gives 15.6% less thrust than NASA measured. Its rotating zone
+        was too thin, which the later propeller study showed to cost thrust. The measurement itself is uncertain by 19% at this speed.
+      </p>
+      <div class="drone-charts">
+        <div data-drone-chart="sui"></div>
+        <p>
+          <strong class="drone-label is-bad">Failed run</strong> A sliding-mesh run of this rotor broke its own mesh as it turned. Its forces cannot
+          be trusted, so they are not shown. The fault has since been fixed in the meshing scripts, and the case still has to be run again.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="drone-shapes-title">
+    <h2 id="drone-shapes-title">Blade shapes</h2>
+    <div class="moka-choices" role="group" aria-label="Shape">
+      <button type="button" class="moka-choice" data-drone-part="pressure" aria-pressed="true">APC 11x7, pressure</button>
+      <button type="button" class="moka-choice" data-drone-part="apc" aria-pressed="false">APC 11x7</button>
+      <button type="button" class="moka-choice" data-drone-part="drone" aria-pressed="false">SUI Endurance drone</button>
+      <button type="button" class="moka-choice" data-drone-part="sui" aria-pressed="false">SUI Endurance rotor</button>
+      <button type="button" class="moka-choice" data-drone-part="ct" aria-pressed="false">Caradonna &amp; Tung rotor</button>
+    </div>
+    <div class="moka-panel">
+      <div class="moka-stage drone-stage-low">
+        <div class="drone-view" data-drone-shape role="img" aria-label="3D view of the chosen blade shape"></div>
+        <p class="moka-status" data-drone-status role="status">Loading the shape…</p>
+        <div class="drone-zoom" role="group" aria-label="Zoom">
+          <button type="button" class="moka-choice" data-drone-zoom="1.3" aria-label="Zoom in">+</button>
+          <button type="button" class="moka-choice" data-drone-zoom="0.77" aria-label="Zoom out">−</button>
+        </div>
+        <div class="moka-scale" data-drone-pressure-scale>
+          <span>Suction</span>
+          <span class="moka-scale-bar" data-drone-pressure-ramp aria-hidden="true"></span>
+          <span>Pressure</span>
+        </div>
+      </div>
+      <p class="moka-note" data-drone-about="pressure">
+        Simulated air pressure on the propeller at 5,000 RPM. Suction on the upper side does most of the lifting. Drag to look underneath.
+      </p>
+      <p class="moka-note" data-drone-about="apc" hidden>
+        APC Slow Flyer 11x7: two blades, 278 mm across, sold for small electric aircraft and drones.
+      </p>
+      <p class="moka-note" data-drone-about="drone" hidden>
+        The SUI Endurance quadrotor with its four 15-inch rotors. The complete drone has not been validated.
+      </p>
+      <p class="moka-note" data-drone-about="sui" hidden>The rotor of the SUI Endurance: two carbon-fibre blades, 381 mm across (T-Motor 15x5).</p>
+      <p class="moka-note" data-drone-about="ct" hidden>
+        The Caradonna &amp; Tung model rotor: two straight, untwisted blades, 2.29 m across, set at 8°. Rebuilt from the published dimensions.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="drone-cut-title">
+    <h2 id="drone-cut-title">Cut a blade open</h2>
+    <p>Most blades twist and taper, so that every part works well at its own speed. Move the cut along the blade to see how.</p>
+    <div class="moka-choices" role="group" aria-label="Rotor to cut">
+      <button type="button" class="moka-choice" data-drone-blade="apc" aria-pressed="true">APC 11x7</button>
+      <button type="button" class="moka-choice" data-drone-blade="sui" aria-pressed="false">SUI Endurance rotor</button>
+      <button type="button" class="moka-choice" data-drone-blade="ct" aria-pressed="false">Caradonna &amp; Tung rotor</button>
+    </div>
+    <div class="moka-panel drone-split">
+      <div class="moka-stage drone-stage-low">
+        <div class="drone-view" data-drone-cut role="img" aria-label="3D rotor with one blade cut open at the chosen radius"></div>
+        <p class="moka-status" data-drone-status role="status">Loading the blade…</p>
+      </div>
+      <div class="drone-side">
+        <label class="drone-slider">
+          <span>Cut at</span>
+          <output><span data-drone-out="cut"></span> <small data-drone-out="cutmm"></small></output>
+          <input type="range" min="20" max="97" step="1" value="75" data-drone-radius>
+        </label>
+        <svg class="drone-section" data-drone-section role="img" aria-label="Outline of the cut, with its width line and the plane of the rotor">
+          <path></path>
+          <path></path>
+        </svg>
+        <dl class="moka-now drone-now">
+          <div>
+            <dt>Blade width</dt>
+            <dd data-drone-out="chord"></dd>
+          </div>
+          <div>
+            <dt>Blade angle</dt>
+            <dd data-drone-out="pitch"></dd>
+          </div>
+          <div>
+            <dt>Thickness</dt>
+            <dd data-drone-out="thick"></dd>
+          </div>
+          <div>
+            <dt>Speed at <span data-drone-out="cutrpm"></span> RPM</dt>
+            <dd data-drone-out="airspeed"></dd>
+          </div>
+          <div data-drone-load>
+            <dt>Simulated thrust here</dt>
+            <dd data-drone-out="load"></dd>
+          </div>
+        </dl>
+        <p class="drone-small">Measured on the display shape, so the values are rounded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="drone-hover-title">
+    <h2 id="drone-hover-title">Hover your own drone</h2>
+    <p>Choose a drone that flies on APC 11x7 propellers. The answer comes from the propeller measurements, not from the simulations.</p>
+    <div class="moka-panel drone-split drone-calculator">
+      <div class="drone-side">
+        <div class="moka-choices" role="group" aria-label="Number of rotors">
+          <button type="button" class="moka-choice" data-drone-rotors="4" aria-pressed="true">4 rotors</button>
+          <button type="button" class="moka-choice" data-drone-rotors="6" aria-pressed="false">6 rotors</button>
+          <button type="button" class="moka-choice" data-drone-rotors="8" aria-pressed="false">8 rotors</button>
+        </div>
+        <label class="drone-slider">
+          <span>Weight without battery</span>
+          <output data-drone-out="mass"></output>
+          <input type="range" min="500" max="5000" step="100" value="1200" data-drone-hover="mass">
+        </label>
+        <label class="drone-slider">
+          <span>Battery</span>
+          <output data-drone-out="battery"></output>
+          <input type="range" min="10" max="400" step="10" value="90" data-drone-hover="battery">
+        </label>
+        <label class="drone-slider">
+          <span>Motor and electronics efficiency</span>
+          <output data-drone-out="efficiency"></output>
+          <input type="range" min="50" max="90" step="5" value="75" data-drone-hover="efficiency">
+        </label>
+        <div data-drone-chart="hover"></div>
+      </div>
+      <div class="drone-side">
+        <dl class="drone-numbers">
+          <div>
+            <dt>Hover time</dt>
+            <dd data-drone-out="minutes"></dd>
+          </div>
+        </dl>
+        <dl class="moka-now drone-now">
+          <div>
+            <dt>Weight in the air</dt>
+            <dd data-drone-out="total"></dd>
+          </div>
+          <div>
+            <dt>Thrust of each rotor</dt>
+            <dd data-drone-out="each"></dd>
+          </div>
+          <div>
+            <dt>Rotor speed</dt>
+            <dd data-drone-out="rpm"></dd>
+          </div>
+          <div>
+            <dt>Battery power</dt>
+            <dd data-drone-out="electric"></dd>
+          </div>
+        </dl>
+        <p class="drone-advice" data-drone-out="advice" role="status"></p>
+        <p class="drone-small">
+          <strong class="drone-label">Estimate</strong> The battery weighs 1 kg for every 180 Wh and is flown down to 20%. The rotors do not disturb
+          each other, and there is no wind.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="drone-zone-title">
+    <h2 id="drone-zone-title">Set it up wrong</h2>
+    <p>
+      The steady method needs a zone of rotating air around the propeller, drawn here in orange. Its size is a choice, and a bad one spoils the
+      answer. These are six real runs that differ in that zone.
+    </p>
+    <div class="moka-panel drone-split">
+      <div class="moka-stage drone-stage-low">
+        <div class="drone-view" data-drone-zone role="img" aria-label="3D propeller inside its rotating zone"></div>
+        <p class="moka-status" data-drone-status role="status">Loading the propeller…</p>
+      </div>
+      <div class="drone-side">
+        <label class="drone-slider">
+          <span>Zone height</span>
+          <output data-drone-out="half"></output>
+          <input type="range" min="0" max="5" step="1" value="0" data-drone-half>
+        </label>
+        <dl class="moka-now drone-now">
+          <div>
+            <dt>Thrust error</dt>
+            <dd data-drone-out="zthrust"></dd>
+          </div>
+          <div>
+            <dt>Torque error</dt>
+            <dd data-drone-out="ztorque"></dd>
+          </div>
+        </dl>
+        <p class="drone-lesson" data-drone-lesson="0,15">
+          Too thin: the zone cuts through the flow close to the blades, and a third of the thrust is gone.
+        </p>
+        <p class="drone-lesson" data-drone-lesson="15,30" hidden>
+          The torque looks right, but the thrust is still more than 11% low. One good number proves little.
+        </p>
+        <p class="drone-lesson" data-drone-lesson="30,50" hidden>
+          This is the height used on this page. Thrust has settled, and a taller zone changes it little.
+        </p>
+        <p class="drone-lesson" data-drone-lesson="50,200" hidden>
+          Twice the height or more, and nearly the same answer. The zone no longer decides the result.
+        </p>
+        <div data-drone-chart="zone"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="drone-quad-title">
+    <h2 id="drone-quad-title">Next: a quadrotor near walls</h2>
+    <p>
+      The next study places four propellers near a ground, a ceiling or a wall, in open air and in a tunnel. The 66 cases are set up. Only a short
+      test has run so far, 300 of 3,000 steps, so there are no thrust results yet.
+    </p>
+    <div class="moka-panel drone-split">
+      <div class="moka-stage drone-stage-low">
+        <div class="drone-view" data-drone-quad role="img" aria-label="Four propellers next to the chosen surface"></div>
+        <p class="moka-status" data-drone-status role="status">Loading the propellers…</p>
+      </div>
+      <div class="drone-side">
+        <p class="drone-small"><strong class="drone-label is-open">Planned case</strong> Set-up only, no result</p>
+        <div class="moka-choices" role="group" aria-label="Surface nearby">
+          <button type="button" class="moka-choice" data-drone-surface="ground" aria-pressed="true">Ground</button>
+          <button type="button" class="moka-choice" data-drone-surface="ceiling" aria-pressed="false">Ceiling</button>
+          <button type="button" class="moka-choice" data-drone-surface="wall" aria-pressed="false">Wall</button>
+        </div>
+        <div class="moka-choices" role="group" aria-label="Surroundings">
+          <button type="button" class="moka-choice" data-drone-around="open" aria-pressed="true">Open air</button>
+          <button type="button" class="moka-choice" data-drone-around="tunnel" aria-pressed="false">Tunnel</button>
+        </div>
+        <label class="drone-slider">
+          <span>Distance</span>
+          <output data-drone-out="distance"></output>
+          <input type="range" min="0" max="11" step="1" value="3" data-drone-distance>
+        </label>
+        <p class="drone-small" data-drone-out="from"></p>
+      </div>
+    </div>
+  </section>
+</div>
+<script type="module" src="{{ '/assets/js/drone-labs/main.js' | relative_url | bust_file_cache }}"></script>
