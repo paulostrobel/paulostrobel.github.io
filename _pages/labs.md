@@ -1,11 +1,11 @@
 ---
 layout: page
 permalink: /labs/
-title: Labs
+title: CoffeeLabs
 description: "Moka Lab: a 3D simulation of a stovetop moka pot, from cold water to the gurgle, that you can play with in your browser"
 nav: true
 nav_order: 1.5 # between Projects and Publications
-nav_direct: true # the homepage has no Labs section, so its menu links to this page
+nav_direct: true # the homepage has no CoffeeLabs section, so its menu links to this page
 ---
 
 {% include moka_lab.liquid %}
