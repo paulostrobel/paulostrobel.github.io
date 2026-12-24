@@ -56,10 +56,98 @@ $drone-ink: #26323f;
   }
 }
 
-.drone-play {
+.drone-player {
   position: absolute;
   right: 0.875rem;
   bottom: 0.75rem;
+  left: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: $moka-muted;
+
+  input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  span {
+    min-width: 2.25rem;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.drone-hero .moka-scale {
+  bottom: 3.75rem;
+  left: 0.875rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 80%);
+}
+
+.drone-probe {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  margin: -5.5px 0 0 -5.5px;
+  border: 2px solid $white-color;
+  border-radius: 50%;
+  background: $drone-ink;
+  pointer-events: none;
+
+  span {
+    position: absolute;
+    bottom: 0.75rem;
+    left: 0.75rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 6px;
+    background: $drone-ink;
+    color: $white-color;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  &.is-left span {
+    right: 0.75rem;
+    left: auto;
+  }
+}
+
+.drone-section {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 0.6;
+
+  path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1.5;
+
+    &:first-child {
+      fill: #f9c3a6;
+      stroke: #c4511a;
+    }
+
+    &:last-child {
+      fill: none;
+      stroke: $drone-ink;
+      stroke-dasharray: 5 4;
+    }
+  }
+}
+
+.drone-calculator {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.drone-calculator .drone-numbers {
+  flex: none;
+}
+
+.drone-side .drone-advice:empty {
+  display: none;
 }
 
 .drone-zoom {
@@ -303,7 +391,8 @@ $drone-ink: #26323f;
 }
 
 @media (max-width: 767.98px) {
-  .drone-split {
+  .drone-split,
+  .drone-calculator {
     grid-template-columns: minmax(0, 1fr);
   }
 

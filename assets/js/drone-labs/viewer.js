@@ -174,7 +174,75 @@ export class WakeViewer extends Stage {
     // from the xy plane of the geometry to the yz plane of the slice
     plane.applyMatrix4(new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0)));
     plane.translate(0, 0, middle);
-    this.scene.add(new THREE.Mesh(plane, material));
+    this.slice = new THREE.Mesh(plane, material);
+    this.scene.add(this.slice);
+    this.ray = new THREE.Raycaster();
+  }
+
+  // The recorded byte of the slice under a point of the screen (0 to 1 across the view), or null beside the slice
+  probe(x, y) {
+    if (!this.bytes) return null;
+    this.ray.setFromCamera(new THREE.Vector2(2 * x - 1, 1 - 2 * y), this.camera);
+    const [hit] = this.ray.intersectObject(this.slice);
+    if (!hit) return null;
+    const { frames, ny, nz } = this.wake;
+    const i = Math.min(ny - 1, Math.floor(hit.uv.x * ny));
+    const k = Math.min(nz - 1, Math.floor(hit.uv.y * nz));
+    return this.bytes[(Math.round(this.at) % frames) * ny * nz + k * ny + i] / 255;
+  }
+
+  // flow: { ns, na, s, a, axial, across } with velocities in cm/s on a grid in rotor radii
+  setSmoke(flow) {
+    const count = 420;
+    this.flow = flow;
+    this.puffs = Array.from({ length: count }, () => this.puff({}));
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(count * 6), 3));
+    this.smoke = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({ color: 0x0b1c2c, transparent: true, opacity: 0.6 }));
+    this.smoke.frustumCulled = false;
+    this.scene.add(this.smoke);
+    this.drift(0);
+  }
+
+  puff(p) {
+    const { y, z } = this.wake;
+    p.y = y[0] + Math.random() * (y[1] - y[0]);
+    p.z = z[0] + Math.random() * (z[1] - z[0]);
+    p.left = 1 + 5 * Math.random();
+    return p;
+  }
+
+  // velocity in m/s, [across, up], in the plane of the slice
+  velocity(y, z) {
+    const { ns, na, s, a, axial, across } = this.flow;
+    const u = Math.min(ns - 1.001, Math.max(0, ((y / RADIUS - s[0]) / (s[1] - s[0])) * (ns - 1)));
+    const v = Math.min(na - 1.001, Math.max(0, ((z / RADIUS - a[0]) / (a[1] - a[0])) * (na - 1)));
+    const [i, k] = [Math.floor(u), Math.floor(v)];
+    const [f, g] = [u - i, v - k];
+    const at = (field) =>
+      ((1 - g) * ((1 - f) * field[k * ns + i] + f * field[k * ns + i + 1]) +
+        g * ((1 - f) * field[(k + 1) * ns + i] + f * field[(k + 1) * ns + i + 1])) /
+      100;
+    return [at(across), at(axial)];
+  }
+
+  // Carries the smoke along for `seconds` on screen, of which `slow` go into one real second
+  drift(seconds, slow = 1) {
+    if (!this.smoke?.visible) return;
+    const { y, z } = this.wake;
+    const edge = 1.6 * RADIUS; // the recorded flow ends there
+    const position = this.smoke.geometry.attributes.position;
+    this.puffs.forEach((p, i) => {
+      p.left -= seconds;
+      if (p.left < 0 || p.z < z[0] || p.z > z[1] || Math.abs(p.y) > Math.min(edge, y[1])) this.puff(p);
+      const [across, up] = this.velocity(p.y, p.z);
+      p.y += (across * seconds) / slow;
+      p.z += (up * seconds) / slow;
+      const tail = 0.0014; // s of flight that a streak shows
+      position.setXYZ(2 * i, 0.001, p.y, p.z);
+      position.setXYZ(2 * i + 1, 0.001, p.y - across * tail, p.z - up * tail);
+    });
+    position.needsUpdate = true;
   }
 
   setField(name, bytes) {
@@ -241,6 +309,72 @@ export class GroundViewer extends Stage {
   spin(angle) {
     this.rotor.rotation.z = -angle;
     this.render();
+  }
+}
+
+// The propeller inside the zone of the mesh that turns with it in the steady method
+export class ZoneViewer extends Stage {
+  constructor(host, geometry) {
+    super(host, { target: [0, 0, 0], size: [0.44, 0.34], turn: -0.9, tilt: 0.22 });
+    this.rotor = new THREE.Mesh(geometry, solid(BLADE));
+    const drum = new THREE.CylinderGeometry(1, 1, 2, 72).rotateX(Math.PI / 2);
+    this.zone = new THREE.Group();
+    this.zone.add(
+      new THREE.Mesh(drum, faint(0xf47230, 0.16)),
+      new THREE.LineSegments(new THREE.EdgesGeometry(drum, 40), new THREE.LineBasicMaterial({ color: 0xc4511a }))
+    );
+    this.scene.add(this.rotor, this.zone);
+  }
+
+  // radius in rotor radii, half height in mm
+  setZone(radius, half) {
+    this.zone.scale.set(radius * RADIUS, radius * RADIUS, half / 1000);
+    this.render();
+  }
+
+  spin(angle) {
+    this.rotor.rotation.z = -angle;
+    this.render();
+  }
+}
+
+// A rotor with one blade cut open
+export class CutViewer extends Stage {
+  constructor(host) {
+    super(host, { target: [0, 0, 0], size: [0.3, 0.3], turn: -0.6, tilt: 0.42 });
+    this.renderer.localClippingEnabled = true;
+    this.inner = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+    this.outer = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
+    this.kept = new THREE.Mesh(undefined, Object.assign(solid(BLADE), { clippingPlanes: [this.inner] }));
+    this.gone = new THREE.Mesh(undefined, Object.assign(faint(0x7f9dbb, 0.3), { clippingPlanes: [this.outer] }));
+    this.face = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xf47230, side: THREE.DoubleSide }));
+    this.scene.add(this.kept, this.gone, this.face);
+  }
+
+  // turn: angle of the blade in its own file; radius in metres
+  setRotor(geometry, turn, radius) {
+    this.kept.geometry = this.gone.geometry = geometry;
+    this.kept.rotation.z = this.gone.rotation.z = -turn;
+    this.radius = radius;
+  }
+
+  // r: place of the cut in radii; line: outline [y, z, ...] in mm
+  setCut(r, line) {
+    const x = r * this.radius;
+    this.inner.constant = x;
+    this.outer.constant = -x;
+    const points = [];
+    for (let i = 0; i < line.length; i += 2) points.push(new THREE.Vector2(line[i] / 1000, line[i + 1] / 1000));
+    this.face.geometry.dispose();
+    this.face.geometry = new THREE.ShapeGeometry(new THREE.Shape(points));
+    // from the xy plane of the shape to the yz plane of the cut
+    this.face.geometry.applyMatrix4(
+      new THREE.Matrix4()
+        .makeBasis(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1), new THREE.Vector3(1, 0, 0))
+        .setPosition(x + this.radius * 0.001, 0, 0)
+    );
+    this.view = { ...this.view, target: [x * 0.8, 0, 0], size: [this.radius * 0.95, this.radius * 0.62] };
+    this.resize();
   }
 }
 
