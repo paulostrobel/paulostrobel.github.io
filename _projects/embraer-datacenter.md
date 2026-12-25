@@ -158,15 +158,6 @@ The containment reduced the proportion of rack inlet area exceeding ASHRAE limit
 
 The CFD analysis also revealed a critical insight about the raised floor plenum airflow. The suction from floor-mounted fans creates **strong directional flow under the raised floor**, leaving dead zones near racks A0, A1, A4, B1, B2, D1, and D2. In these regions, insufficient pressure differential across the perforated tiles restricts cold air delivery, contributing to the hot spots observed at low rack heights — a counter-intuitive finding given the proximity of these racks to the fans.
 
-<div class="row">
-    <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/projects/embraer-underfloor-flow.png" title="Under-floor plenum airflow characterization" class="img-fluid rounded z-depth-1" %}
-    </div>
-</div>
-<div class="caption">
-    Velocity vectors in the raised floor plenum showing how fan suction dominates the flow field. Dead zones with low velocity near racks A1, A4, B1, and B2 result in reduced perforated tile flow and localised hot spots at rack inlets despite proximity to cooling equipment.
-</div>
-
 ## Facility Specifications
 
 | Parameter           | Value                                           |

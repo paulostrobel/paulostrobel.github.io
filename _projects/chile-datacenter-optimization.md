@@ -260,4 +260,4 @@ This case study demonstrates expertise applicable to:
 
 **Industries served:** Data Centers, Telecommunications, Financial Services, Cloud Computing
 
-**Interested in similar optimization for your facility?** [Contact me](/contact/) to discuss your thermal management challenges.
+**Interested in similar optimization for your facility?** [Contact me](mailto:{{ site.data.socials.email | encode_email }}) to discuss your thermal management challenges.
