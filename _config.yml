@@ -248,8 +248,8 @@ jekyll-archives:
     tag: "/blog/tag/:name/"
     category: "/blog/category/:name/"
 
-display_tags: ["CFD", "thermal-optimization", "data-centers", "HVAC", "OpenFOAM", "aerospace", "multiphysics", "consulting", "research"]
-display_categories: ["research", "consulting", "tutorial"]
+display_tags: [] # list only tags that at least one post uses
+display_categories: [] # list only categories that at least one post uses
 
 # -----------------------------------------------------------------------------
 # Jekyll Scholar

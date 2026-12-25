@@ -333,7 +333,7 @@ This case study demonstrates expertise applicable to:
 
 _This work was conducted at Cranfield University as part of the LANDOne consortium (Innovate UK grant 10002411), a UK aerospace initiative advancing landing gear technology for next-generation aircraft._
 
-**Interested in applying advanced CFD and machine learning to your engineering challenges?** [Contact me](/contact/) to discuss how multi-fidelity modeling can accelerate your development programs.
+**Interested in applying advanced CFD and machine learning to your engineering challenges?** [Contact me](mailto:{{ site.data.socials.email | encode_email }}) to discuss how multi-fidelity modeling can accelerate your development programs.
 
 ---
 

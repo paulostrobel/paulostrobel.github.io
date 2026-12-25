@@ -472,7 +472,7 @@ Research was later extend to understand how fish and other aquatic organisms pro
 
 _This work was conducted at the University of Brasília as part of Projeto Tucunaré, a multi-institutional initiative funded by Eletronorte/Eletrobrás for hydrokinetic energy development downstream of the Tucuruí Hydroelectric Power Plant in the Brazilian Amazon. The consortium included seven universities (UnB, UFPA, UNIFEI, UFRJ-COPPE, UFMG, UNICAMP, UFF) and was recognized as "Project of the Year" at HydroVision Brasil._
 
-**Interested in applying advanced CFD and renewable energy expertise to your engineering challenges?** [Contact me](/contact/) to discuss how simulation-driven design can optimize your turbomachinery systems.
+**Interested in applying advanced CFD and renewable energy expertise to your engineering challenges?** [Contact me](mailto:{{ site.data.socials.email | encode_email }}) to discuss how simulation-driven design can optimize your turbomachinery systems.
 
 ---
 

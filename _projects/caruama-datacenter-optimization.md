@@ -316,4 +316,4 @@ This case study demonstrates expertise applicable to:
 
 **Industries served:** Data Centers, Telecommunications, Financial Services, Healthcare IT Infrastructure
 
-**Planning a mission-critical facility?** [Contact me](/contact/) to discuss thermal design validation and optimization strategies for your data center project.
+**Planning a mission-critical facility?** [Contact me](mailto:{{ site.data.socials.email | encode_email }}) to discuss thermal design validation and optimization strategies for your data center project.
